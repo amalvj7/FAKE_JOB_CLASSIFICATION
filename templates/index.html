@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake Job Prediction</title>
+    <style>
+        :root {
+            --primary-color: #2196F3;
+            --success-color: #4CAF50;
+            --warning-color: #FFC107;
+            --danger-color: #F44336;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        form {
+            display: grid;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: grid;
+            gap: 10px;
+        }
+
+        .form-section {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .form-section h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            min-height: 100px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        input[type="number"],
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="number"]:focus,
+        input[type="text"]:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        label {
+            font-weight: 500;
+            color: #555;
+        }
+
+        .binary-input {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .binary-input input {
+            width: 60px;
+        }
+
+        input[type="submit"] {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin: 20px auto;
+            display: block;
+            width: 200px;
+        }
+
+        input[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .success-message {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .prediction-result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .prediction-result.fraud {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+
+        .prediction-result.legit {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .prediction-result.error {
+            background-color: #fff3e0;
+            color: #e65100;
+            border: 1px solid #ffe0b2;
+        }
+
+        .prediction-result h3 {
+            margin: 0;
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Fake Job Prediction �</h2>
+        <div class="success-message">
+            Ready to analyze job postings for potential fraud!
+        </div>
+        
+        <form action="/predict" method="post">
+            <div class="form-section">
+                <h3>Job Details</h3>
+                <div class="form-group">
+                    <label for="profile">Company Profile</label>
+                    <textarea name="profile" id="profile" placeholder="Enter the company's profile and background information"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="description">Job Description</label>
+                    <textarea name="description" id="description" placeholder="Enter the detailed job description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="requirements">Job Requirements</label>
+                    <textarea name="requirements" id="requirements" placeholder="Enter the job requirements and qualifications"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="benefits">Job Benefits</label>
+                    <textarea name="benefits" id="benefits" placeholder="Enter the benefits and perks offered"></textarea>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Job Characteristics</h3>
+                <div class="form-group binary-input">
+                    <label for="telecommuting">Telecommuting:</label>
+                    <input type="number" id="telecommuting" name="telecommuting" min="0" max="1" value="0">
+                    <span>(0: No, 1: Yes)</span>
+                </div>
+                <div class="form-group binary-input">
+                    <label for="has_logo">Has Company Logo:</label>
+                    <input type="number" id="has_logo" name="has_logo" min="0" max="1" value="0">
+                    <span>(0: No, 1: Yes)</span>
+                </div>
+                <div class="form-group binary-input">
+                    <label for="has_questions">Has Questions:</label>
+                    <input type="number" id="has_questions" name="has_questions" min="0" max="1" value="0">
+                    <span>(0: No, 1: Yes)</span>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Job Classification</h3>
+                <div class="form-group">
+                    <label for="title_cluster">Title Cluster</label>
+                    <input type="number" id="title_cluster" name="title_cluster" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="employment_type_enc">Employment Type (encoded)</label>
+                    <input type="number" id="employment_type_enc" name="employment_type_enc" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="required_experience_enc">Required Experience (encoded)</label>
+                    <input type="number" id="required_experience_enc" name="required_experience_enc" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="required_education_enc">Required Education (encoded)</label>
+                    <input type="number" id="required_education_enc" name="required_education_enc" value="0">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Company Information</h3>
+                <div class="form-group">
+                    <label for="industry">Industry</label>
+                    <input type="text" id="industry" name="industry" placeholder="e.g., Technology, Healthcare">
+                </div>
+                <div class="form-group">
+                    <label for="function">Function</label>
+                    <input type="text" id="function" name="function" placeholder="e.g., Engineering, Sales">
+                </div>
+                <div class="form-group">
+                    <label for="country">Country</label>
+                    <input type="text" id="country" name="country" placeholder="e.g., United States">
+                </div>
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <input type="text" id="city" name="city" placeholder="e.g., New York">
+                </div>
+            </div>
+
+            <input type="submit" value="Analyze Job Posting">
+        </form>
+
+        {% if prediction_text %}
+        <div class="prediction-result {% if error %}error{% elif 'Fraudulent' in prediction_text %}fraud{% else %}legit{% endif %}">
+            <h3>{{ prediction_text }}</h3>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
